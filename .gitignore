@@ -1,0 +1,30 @@
+# Uploaded images (user-generated content)
+assets/images/*.jpg
+assets/images/*.jpeg
+assets/images/*.png
+assets/images/*.gif
+assets/images/*.webp
+!assets/images/.gitkeep
+
+# Sensitive configuration
+config/database.production.php
+
+# XAMPP / Server logs
+*.log
+error_log
+
+# IDE files
+.vs/
+.vscode/
+*.suo
+*.user
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies (if any)
+vendor/
+node_modules/

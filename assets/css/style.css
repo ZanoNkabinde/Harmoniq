@@ -1,0 +1,1465 @@
+/* ============================================
+   HARMONIQ - Main Stylesheet
+   ============================================ */
+
+/* CSS Variables for consistent theming */
+:root {
+    --harmoniq-primary: #4A00E0;
+    --harmoniq-secondary: #8E2DE2;
+    --harmoniq-accent: #F7971E;
+    --harmoniq-dark: #1a1a2e;
+}
+
+/* Base body styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+}
+
+/* Gradient background for Bootstrap primary elements */
+.bg-primary {
+    background: linear-gradient(135deg, var(--harmoniq-primary), var(--harmoniq-secondary)) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--harmoniq-primary), var(--harmoniq-secondary));
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #3a00b0, #7a1fd0);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   HERO SECTION (Homepage banner)
+   ============================================ */
+.hero-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 80px 0;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative circle behind hero */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(142, 45, 226, 0.3), transparent);
+    border-radius: 50%;
+}
+
+/* ============================================
+   INSTRUMENT CARDS (Browse & Homepage)
+   ============================================ */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Price display styling */
+.price-tag {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #28a745;
+}
+
+/* Condition badge (positioned over image) */
+.badge-condition {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+}
+
+/* ============================================
+   STAR RATINGS (Reviews)
+   ============================================ */
+.star-rating {
+    color: #ffc107;
+}
+
+/* ============================================
+   PAYMENT PAGE STYLING
+   ============================================ */
+.payment-card {
+    max-width: 500px;
+    margin: 0 auto;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+}
+
+.payment-card-header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: white;
+    border-radius: 13px 13px 0 0;
+    padding: 20px;
+}
+
+/* ============================================
+   ADMIN PANEL SIDEBAR
+   ============================================ */
+.admin-sidebar {
+    background: var(--harmoniq-dark);
+    min-height: calc(100vh - 56px);
+    padding-top: 20px;
+}
+
+.admin-sidebar .nav-link {
+    color: #b0b0b0;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin: 3px 10px;
+    transition: all 0.2s;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: white;
+    background: rgba(142, 45, 226, 0.3);
+}
+
+.admin-sidebar .nav-link i {
+    width: 25px;
+    text-align: center;
+}
+
+/* ============================================
+   DASHBOARD STAT CARDS
+   ============================================ */
+.stat-card {
+    border-left: 4px solid var(--harmoniq-primary);
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-card.inventory {
+    border-left-color: #28a745;
+}
+
+.stat-card.users {
+    border-left-color: #dc3545;
+}
+
+.stat-card.transactions {
+    border-left-color: #ffc107;
+}
+
+/* ============================================
+   STATUS BADGES (for listings, payments, etc.)
+   ============================================ */
+.status-pending { 
+    background-color: #ffc107; 
+    color: #000; 
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.status-approved { 
+    background-color: #28a745; 
+    color: #fff; 
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.status-rejected { 
+    background-color: #dc3545; 
+    color: #fff; 
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.status-sold { 
+    background-color: #6c757d; 
+    color: #fff; 
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* ============================================
+   FORM STYLING
+   ============================================ */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--harmoniq-primary);
+    box-shadow: 0 0 0 0.2rem rgba(74, 0, 224, 0.25);
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 0;
+        border-radius: 10px;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    .card-img-top {
+        height: 150px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN ENHANCEMENTS
+   Ensures the site works on phones, tablets, and desktops
+   ============================================ */
+
+/* ---- TABLETS (768px and below) ---- */
+@media (max-width: 992px) {
+    /* Make hero section smaller on tablets */
+    .hero-section {
+        padding: 50px 20px;
+        border-radius: 15px;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 1rem;
+    }
+    
+    /* Stack buttons on smaller screens */
+    .hero-section .btn {
+        display: block;
+        width: 80%;
+        margin: 10px auto;
+    }
+    
+    /* Reduce card image height */
+    .card-img-top {
+        height: 160px;
+    }
+    
+    /* Make forms full width */
+    form {
+        width: 100% !important;
+        padding: 15px !important;
+    }
+    
+    /* Admin sidebar becomes horizontal */
+    .admin-sidebar {
+        min-height: auto;
+        padding: 10px;
+    }
+    
+    .admin-sidebar .nav-link {
+        display: inline-block;
+        margin: 2px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ---- MOBILE PHONES (576px and below) ---- */
+@media (max-width: 576px) {
+    /* Smaller hero */
+    .hero-section {
+        padding: 30px 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .hero-section h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 0.9rem;
+    }
+    
+    /* Full-width buttons on mobile */
+    .hero-section .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    /* Smaller card images */
+    .card-img-top {
+        height: 140px;
+    }
+    
+    /* Adjust card title size */
+    .card-title {
+        font-size: 1rem;
+    }
+    
+    /* Smaller price tag */
+    .price-tag {
+        font-size: 1.1rem;
+    }
+    
+    /* Forms take full width with less padding */
+    .container form,
+    .container .border.rounded {
+        padding: 15px !important;
+        margin: 0 !important;
+        border-radius: 8px !important;
+    }
+    
+    /* Smaller form labels */
+    .form-label {
+        font-size: 0.9rem;
+    }
+    
+    /* Input groups stack better */ 
+    .input-group {
+        flex-wrap: nowrap;
+    }
+    
+    /* Tables scroll horizontally on mobile */
+    .table-responsive {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Footer text smaller */
+    footer h5 {
+        font-size: 1rem;
+    }
+    
+    footer p, footer li {
+        font-size: 0.85rem;
+    }
+    
+    /* Navigation adjustments */
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    /* Dashboard cards stack */
+    .stat-card {
+        margin-bottom: 10px;
+    }
+    
+    /* Payment card full width */
+    .payment-card {
+        max-width: 100%;
+        margin: 0 5px;
+    }
+    
+    /* Modals take full screen */
+    .modal-dialog {
+        margin: 10px;
+    }
+}
+
+/* ---- VERY SMALL DEVICES (400px and below) ---- */
+@media (max-width: 400px) {
+    .hero-section h1 {
+        font-size: 1.3rem;
+    }
+    
+    .card-img-top {
+        height: 120px;
+    }
+    
+    .btn-lg {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   TOUCH-FRIENDLY ENHANCEMENTS
+   Makes buttons and links easier to tap on mobile
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+    /* Increase tap targets for touch devices */
+    .btn, 
+    .nav-link, 
+    .dropdown-item,
+    .form-check-label,
+    a {
+        min-height: 44px;  /* Apple's recommended minimum tap target */
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    /* More spacing between nav items */
+    .navbar-nav .nav-link {
+        padding: 12px 15px;
+    }
+    
+    /* Larger form inputs for easier typing */ 
+    .form-control,
+    .form-select {
+        min-height: 44px;
+    }
+    
+    /* Increase checkbox/radio size */
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+    }
+    
+    /* More spacing in dropdowns */
+    .dropdown-item {
+        padding: 12px 20px;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   Clean printing for invoices/payment confirmations
+   ============================================ */
+@media print {
+    /* Hide navigation and footer when printing */
+    nav, footer, .navbar, .btn, form {
+        display: none !important;
+    }
+    
+    /* Remove backgrounds and shadows */
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .card, .shadow-sm, .border {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+    
+    /* Ensure text is readable */
+    .text-white, .text-light {
+        color: black !important;
+    }
+}
+
+/* ============================================
+   FLEXIBLE IMAGES
+   Ensure images never overflow their containers
+   ============================================ */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ============================================
+   SMOOTH SCROLLING
+   Better user experience across all devices
+   ============================================ */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   LOADING & PERFORMANCE
+   Prevent layout shifts while images load
+   ============================================ */
+.card-img-top {
+    background-color: #e9ecef; /* Placeholder color while image loads */
+}
+
+
+
+/* ============================================
+   HARMONIQ - Amplified Marketplace Theme
+   Gumtree simplicity × Music gear culture
+   ============================================ 
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap");
+
+/* CSS Variables *
+:root {
+  --bg-body: #f2f4f5;
+  --bg-white: #ffffff;
+  --bg-card: #ffffff;
+  --bg-header: #1b1b2f;
+  --bg-footer: #1b1b2f;
+  --text-dark: #1a1a2e;
+  --text-body: #3a3a4a;
+  --text-muted: #7a7a8a;
+  --text-light: #ffffff;
+  --amber: #f0a500;
+  --amber-dark: #d49200;
+  --amber-light: #fff3d6;
+  --red-sale: #e63946;
+  --green-deal: #2a9d8f;
+  --blue-link: #264653;
+  --border-color: #e0e0e0;
+  --border-light: #f0f0f0;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --transition: all 0.2s ease;
+}
+
+/* ============================================
+   BASE
+   ============================================ 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Outfit", "Segoe UI", sans-serif;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.3px;
+}
+
+a {
+  color: var(--blue-link);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--amber-dark);
+}
+
+/* ============================================
+   HEADER / NAVIGATION (Gumtree-style)
+   ============================================ 
+.navbar {
+  background: var(--bg-header) !important;
+  padding: 10px 0;
+  border-bottom: 3px solid var(--amber);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--amber) !important;
+  letter-spacing: -0.5px;
+  -webkit-text-fill-color: var(--amber);
+}
+
+.navbar-brand i {
+  color: var(--amber);
+  margin-right: 6px;
+}
+
+.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 8px 16px !important;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar .btn-outline-light {
+  border: 2px solid var(--amber);
+  color: var(--amber) !important;
+  border-radius: var(--radius-sm);
+  padding: 6px 18px !important;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.navbar .btn-outline-light:hover {
+  background: var(--amber);
+  color: var(--text-dark) !important;
+}
+
+/* Badges 
+.badge.bg-danger {
+  background: var(--red-sale) !important;
+}
+
+.badge.bg-warning {
+  background: var(--amber) !important;
+  color: var(--text-dark) !important;
+}
+
+/* Dropdown 
+.dropdown-menu {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  margin-top: 10px;
+}
+
+.dropdown-item {
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-weight: 500;
+}
+
+.dropdown-item:hover {
+  background: var(--amber-light);
+  color: var(--text-dark);
+}
+
+/* ============================================
+   HERO (Gumtree banner style)
+   ============================================ 
+.hero-section {
+  background: linear-gradient(135deg, #1b1b2f 0%, #2d2d44 50%, #1b1b2f 100%);
+  color: white;
+  padding: 70px 40px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+/* Guitar string lines across hero 
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 48%,
+      rgba(240, 165, 0, 0.05) 49%,
+      rgba(240, 165, 0, 0.05) 51%,
+      transparent 52%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 48%,
+      rgba(240, 165, 0, 0.03) 49%,
+      rgba(240, 165, 0, 0.03) 51%,
+      transparent 52%
+    );
+  background-size:
+    80px 8px,
+    80px 8px;
+  background-position:
+    0 20px,
+    40px 60px;
+  background-repeat: repeat-x;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero-section h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-section h1 span {
+  color: var(--amber);
+}
+
+.hero-section .lead {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  position: relative;
+  z-index: 1;
+}
+
+.hero-section .btn {
+  position: relative;
+  z-index: 1;
+  padding: 14px 32px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.hero-section .btn-light {
+  background: var(--amber);
+  color: var(--text-dark);
+  border: none;
+  box-shadow: 0 4px 15px rgba(240, 165, 0, 0.3);
+}
+
+.hero-section .btn-light:hover {
+  background: #ffb820;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(240, 165, 0, 0.4);
+}
+
+.hero-section .btn-outline-light {
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.hero-section .btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   FEATURE CARDS (Homepage)
+   ============================================ 
+.feature-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 30px 20px;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: var(--shadow-card);
+}
+
+.feature-card:hover {
+  border-color: var(--amber);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+.feature-card i {
+  font-size: 2.5rem;
+  color: var(--amber);
+  margin-bottom: 15px;
+  display: block;
+}
+
+.feature-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   LISTING CARDS (Gumtree grid style)
+   ============================================ 
+.card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+  border-color: #ccc;
+}
+
+.card-header {
+  background: #fafafa;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.card-title {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 1rem;
+}
+
+.card-title a {
+  color: var(--text-dark);
+}
+
+.card-title a:hover {
+  color: var(--amber-dark);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  background: #f5f5f5;
+}
+
+/* ============================================
+   PRICE TAG (Gumtree style - bold amber)
+   ============================================ 
+.price-tag {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--amber-dark);
+  font-family: "Outfit", sans-serif;
+}
+
+/* ============================================
+   BADGES
+   ============================================ 
+.badge-condition {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+
+.badge.bg-success {
+  background: var(--green-deal) !important;
+}
+.badge.bg-primary {
+  background: var(--blue-link) !important;
+}
+.badge.bg-info {
+  background: var(--blue-link) !important;
+  opacity: 0.8;
+}
+
+/* ============================================
+   BUTTONS (Clean, bold, Gumtree-inspired)
+   ============================================ 
+.btn {
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  transition: var(--transition);
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: var(--blue-link);
+  border: 2px solid var(--blue-link);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1d3d4a;
+  border-color: #1d3d4a;
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: var(--green-deal);
+  border: 2px solid var(--green-deal);
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #238b7d;
+  border-color: #238b7d;
+  transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+  border: 2px solid var(--blue-link);
+  color: var(--blue-link);
+  background: transparent;
+}
+
+.btn-outline-primary:hover {
+  background: var(--blue-link);
+  color: #fff;
+}
+
+.btn-outline-danger {
+  border: 2px solid var(--red-sale);
+  color: var(--red-sale);
+}
+
+.btn-outline-danger:hover {
+  background: var(--red-sale);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--red-sale);
+  border-color: var(--red-sale);
+}
+
+.btn-warning {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--text-dark);
+}
+
+.btn-warning:hover {
+  background: var(--amber-dark);
+  border-color: var(--amber-dark);
+  color: #fff;
+}
+
+/* Featured listing button 
+.btn-featured {
+  background: var(--amber);
+  color: var(--text-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.8rem;
+  border: none;
+}
+
+.btn-featured:hover {
+  background: #ffb820;
+  color: var(--text-dark);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   FORMS
+   ============================================ 
+.form-control,
+.form-select {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  background: #fff;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(240, 165, 0, 0.1);
+  outline: none;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+}
+
+.input-group-text {
+  background: #fafafa;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+/* ============================================
+   ALERTS
+   ============================================ 
+.alert {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  font-weight: 500;
+}
+
+.alert-success {
+  background: #e6f7f4;
+  border-left: 4px solid var(--green-deal);
+  color: #1a5c50;
+}
+
+.alert-danger {
+  background: #fde8e8;
+  border-left: 4px solid var(--red-sale);
+  color: #7a1d1d;
+}
+
+.alert-warning {
+  background: #fff8e6;
+  border-left: 4px solid var(--amber);
+  color: #6b4a00;
+}
+
+.alert-info {
+  background: #e8f0fe;
+  border-left: 4px solid var(--blue-link);
+  color: #1a3650;
+}
+
+/* ============================================
+   TABLES (Clean, striped)
+   ============================================ 
+.table {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.table thead th {
+  background: #fafafa;
+  border-bottom: 2px solid var(--border-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.table tbody td {
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+  background: #fafafa;
+}
+
+/* ============================================
+   STATUS BADGES
+   ============================================ 
+.status-pending {
+  background: #fff3d6;
+  color: #8b6914;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-approved {
+  background: #d4f5ed;
+  color: #1a5c50;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-rejected {
+  background: #fde8e8;
+  color: #7a1d1d;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-sold,
+.status-cancelled {
+  background: #e8e8e8;
+  color: #555;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-completed {
+  background: #d4f5ed;
+  color: #1a5c50;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   STAT CARDS (Dashboard)
+   ============================================ 
+.stat-card {
+  background: var(--bg-white) !important;
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.stat-card.inventory {
+  border-left-color: var(--green-deal);
+}
+.stat-card.users {
+  border-left-color: var(--red-sale);
+}
+.stat-card.transactions {
+  border-left-color: var(--blue-link);
+}
+
+.stat-card h3,
+.stat-card h5 {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+/* ============================================
+   PAYMENT CARD
+   ============================================ 
+.payment-card {
+  background: var(--bg-white);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.payment-card-header {
+  background: var(--bg-header);
+  color: #fff;
+  padding: 25px;
+  text-align: center;
+}
+
+/* ============================================
+   ADMIN SIDEBAR
+   ============================================ 
+.admin-sidebar {
+  background: var(--bg-header);
+  min-height: calc(100vh - 72px);
+  padding-top: 20px;
+}
+
+.admin-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  margin: 3px 10px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+  color: #fff;
+  background: rgba(240, 165, 0, 0.2);
+  border-left: 3px solid var(--amber);
+}
+
+.admin-sidebar .nav-link i {
+  width: 25px;
+  text-align: center;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ 
+footer {
+  background: var(--bg-header) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-top: 3px solid var(--amber);
+}
+
+footer h5 {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.6) !important;
+  font-size: 0.9rem;
+}
+
+footer a:hover {
+  color: var(--amber) !important;
+}
+
+footer hr {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   STAR RATING
+   ============================================ 
+.star-rating {
+  color: var(--amber);
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   NAV TABS
+   ============================================ 
+.nav-tabs {
+  border-bottom: 2px solid var(--border-color);
+}
+
+.nav-tabs .nav-link {
+  color: var(--text-muted);
+  border: none;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--text-dark);
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--amber-dark);
+  border-bottom: 3px solid var(--amber);
+  background: transparent;
+}
+
+/* ============================================
+   BREADCRUMB
+   ============================================ 
+.breadcrumb {
+  background: transparent;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.breadcrumb-item a {
+  color: var(--text-muted);
+}
+
+.breadcrumb-item.active {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+/* ============================================
+   CHAT / MESSAGES
+   ============================================ 
+.chat-bubble-sent {
+  background: var(--blue-link);
+  color: #fff;
+  border-radius: 16px 16px 4px 16px;
+  padding: 10px 14px;
+}
+
+.chat-bubble-received {
+  background: #f0f0f0;
+  border-radius: 16px 16px 16px 4px;
+  padding: 10px 14px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ 
+@media (max-width: 992px) {
+  .hero-section {
+    padding: 40px 20px;
+  }
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  .card-img-top {
+    height: 160px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 30px 15px;
+    border-radius: var(--radius-md);
+  }
+  .hero-section h1 {
+    font-size: 1.5rem;
+  }
+  .hero-section .btn {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    text-align: center;
+  }
+  .card-img-top {
+    height: 140px;
+  }
+  .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* ============================================
+   MISC
+   ============================================ 
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+hr {
+  border-color: var(--border-color);
+  opacity: 1;
+}
+
+.bg-light {
+  background-color: #fafafa !important;
+}
+
+.bg-white {
+  background-color: var(--bg-white) !important;
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow-card) !important;
+}
+
+.border {
+  border-color: var(--border-color) !important;
+}
+
+/* Page title styling 
+h2 {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+h2 i {
+  color: var(--amber);
+}
+
+/* Smooth fade for cards 
+.card,
+.feature-card {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   "SALE" TAG (Music gear style)
+   ============================================ 
+.sale-tag {
+  background: var(--red-sale);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+/* ============================================
+   INSTRUMENT CATEGORY PILLS
+   ============================================ 
+.category-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 2px solid var(--border-color);
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-body);
+  transition: var(--transition);
+}
+
+.category-pill:hover,
+.category-pill.active {
+  border-color: var(--amber);
+  background: var(--amber-light);
+  color: var(--amber-dark);
+}
+
+/* ============================================
+   CONDITION METER
+   ============================================ 
+.condition-new {
+  color: var(--green-deal);
+  font-weight: 700;
+}
+.condition-like-new {
+  color: #4a90d9;
+  font-weight: 700;
+}
+.condition-good {
+  color: var(--amber-dark);
+  font-weight: 700;
+}
+.condition-fair {
+  color: #e67e22;
+  font-weight: 700;
+}
+.condition-needs-repair {
+  color: var(--red-sale);
+  font-weight: 700;
+}
+
+/*IMAGE PLACEHOLDER (No default image needed) 
+.img-placeholder {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 50%, #e8e8e8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b0b0b0;
+  font-size: 3rem;
+  position: relative;
+}
+
+.img-placeholder::after {
+  content: "📷";
+  font-size: 3rem;
+  opacity: 0.5;
+}
+
+.img-placeholder.small {
+  height: 100px;
+  font-size: 1.5rem;
+}
+
+.img-placeholder.large {
+  height: 400px;
+  font-size: 5rem;
+} 
